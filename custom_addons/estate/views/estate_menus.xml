@@ -1,0 +1,9 @@
+<?xml version = "1.0" encoding = "UTF-8"?>
+<odoo>
+
+    <menuitem id="estate_menu_root" name="Bienes Raices" sequence="100"/>
+    <menuitem id="estate_menu_property" name="Anuncios" parent="estate_menu_root" sequence="10"/>
+    <menuitem id="estate_menu_property_list" name="Propiedades" parent="estate_menu_property" action="estate_property_action" sequence="10"/>
+
+</odoo>
+

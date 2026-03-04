@@ -1,0 +1,42 @@
+name: transport_management_qa
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: transport_management_19_qa_postgres
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - ../data_qa/postgres:/var/lib/postgresql/data/pgdata
+    ports:
+      - "5433:5432"
+    restart: unless-stopped
+    networks:
+      - odoo_qa_network
+
+  odoo:
+    image: odoo:19.0
+    container_name: transport_management_19_qa_app
+    depends_on:
+      - postgres
+    ports:
+      - "8078:8069"
+    volumes:
+      - ./custom_addons:/mnt/external-addons
+      - ./config/odoo.conf:/etc/odoo/odoo.conf
+      - ../dataasimov_qa:/var/lib/odoo/
+      - ../log_qa/odoo:/var/log/odoo/
+    environment:
+      - HOST=postgres
+      - USER=odoo
+      - PASSWORD=odoo
+    restart: unless-stopped
+    networks:
+      - odoo_qa_network
+
+networks:
+  odoo_qa_network:
+    driver: bridge
