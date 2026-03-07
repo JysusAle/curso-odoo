@@ -44,6 +44,25 @@
                 <header>
                     <field name="state" widget="statusbar"
                         statusbar_visible="new,offer_received,offer_accepted,sold"/>
+
+                    <button name="action_sold"
+                        type="object"
+                        string="Vendido"
+                        class="btn-primary"
+                        invisible="state in ('sold','canceled')"/>
+
+                    <button name="action_cancel"
+                        type="object"
+                        string="cancelar"
+                        invisible="state in ('sold','canceled')"/>
+
+                    <field name="state" widget="statusbar"
+                        statusbar_visible="new,offer_received,offer_accepted,sold,canceled"/>
+
+                    <button name="action_view_offers"
+                        type="object"
+                        string="Ver ofertas"/>
+
                 </header>
 
                 <sheet>
@@ -91,11 +110,23 @@
 
                         <page string="Ofertas" name="offers">
                             <field name="offer_ids">
-                                <list editable="bottom">
+                                <list editable="bottom"
+                                    decoration-success="status == 'accepted'"
+                                    decoration-danger="status == 'refused'">
                                     <field name="partner_id"/>
                                     <field name="price"/>
                                     <field name="validity"/>
                                     <field name="date_deadline"/>
+                                    <button name="action_accept"
+                                        type="object"
+                                        icon="fa-check"
+                                        title="Aceptar oferta"
+                                        invisible="status in ('accepted','refused')"/>
+                                    <button name="action_refuse"
+                                        type="object"
+                                        icon="fa-times"
+                                        title="Rechazar oferta"
+                                        invisible="status in ('accepted','refused')"/>
                                     <field name="status"/>
                                 </list>
                             </field>
@@ -143,5 +174,7 @@
 
             </search>
         </field>
-    </record>    
+
+    </record>
+
 </odoo>
